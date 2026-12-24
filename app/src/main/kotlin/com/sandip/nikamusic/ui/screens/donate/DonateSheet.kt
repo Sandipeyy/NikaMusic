@@ -46,9 +46,7 @@ import com.sandip.nikamusic.ui.screens.update.VersionRing
 import com.sandip.nikamusic.ui.screens.update.openUrl
 import com.sandip.nikamusic.ui.component.RemoteFocus
 
-const val KofiUrl = "https://ko-fi.com/realidkroo"
-const val SocialBuzzUrl = "https://sociabuzz.com/realidkroo/tribe"
-const val BuyMeACoffeeUrl = "https://buymeacoffee.com/realkeichii"
+private const val WebsiteUrl = "https://sandipgg.is-a.dev"
 
 // the title tucks up over her faded bottom by this much, like the mock
 private val TitleOverlap = 18.dp
@@ -106,7 +104,7 @@ private fun DonateSheetContent() {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Here’s a way to support and donate to us!",
+                text = "Find NikaMusic updates and more on my website.",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.3).sp,
@@ -116,30 +114,18 @@ private fun DonateSheetContent() {
             Spacer(Modifier.height(24.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 DonateLinkRow(
-                    title = "Support us on Ko-fi",
-                    icon = R.drawable.ic_kofi,
-                    iconSize = 22.dp,
-                    onClick = { context.openUrl(KofiUrl) },
-                )
-                DonateLinkRow(
-                    title = "Support us on SociaBuzz",
-                    subtitle = "Recommended for some SEA and LATAM countries",
+                    title = "Visit Sandipeyy's website",
+                    subtitle = "NikaMusic updates and more",
                     icon = R.drawable.link,
                     iconSize = 16.dp,
                     iconTint = Color.Black,
-                    onClick = { context.openUrl(SocialBuzzUrl) },
-                )
-                DonateLinkRow(
-                    title = "Support us on Buy Me a Coffee",
-                    icon = R.drawable.ic_bmc_logo,
-                    iconSize = 20.dp,
-                    onClick = { context.openUrl(BuyMeACoffeeUrl) },
+                    onClick = { context.openUrl(WebsiteUrl) },
                 )
             }
 
             Spacer(Modifier.height(22.dp))
             Text(
-                text = "your donation, no matter how small it is, will always be very very useful for us :3",
+                text = "Thanks for checking out NikaMusic.",
                 fontSize = 14.sp,
                 lineHeight = 19.sp,
                 fontWeight = FontWeight.Bold,

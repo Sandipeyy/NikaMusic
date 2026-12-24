@@ -87,7 +87,7 @@ private data class LicenseEntry(
 private val BaseCredits = listOf(
     CreditEntry(
         name = "realidkroo",
-        subtitle = "Mochy Music dev, the base of NikaMusic",
+        subtitle = "Original upstream project behind NikaMusic",
         githubUser = "realidkroo",
         url = "https://github.com/realidkroo/Mochy-Music",
     ),
@@ -161,13 +161,13 @@ private val Licenses = listOf(
     LicenseEntry(
         tag = "GPL-3.0",
         title = "NikaMusic · GNU General Public License v3.0",
-        subtitle = "by Sandipeyy \u2022 Based on Mochy Music",
+        subtitle = "by Sandipeyy \u2022 Based on the original upstream",
         url = "$GithubRepoUrl/blob/main/LICENSE",
     ),
     LicenseEntry(
         tag = "GPL-3.0",
-        title = "Mochy Music · GNU General Public License v3.0",
-        subtitle = "by realidkroo · base project NikaMusic is built on",
+        title = "Original upstream · GNU General Public License v3.0",
+        subtitle = "by realidkroo · original base project",
         url = "https://github.com/realidkroo/Mochy-Music/blob/main/LICENSE",
     ),
     LicenseEntry(

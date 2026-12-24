@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import com.sandip.nikamusic.R
-import com.sandip.nikamusic.ui.screens.settings.devspace.DevPlaygroundRoute
 import com.sandip.nikamusic.ui.screens.settings.importsync.ImportSyncRoute
 import com.sandip.nikamusic.ui.screens.settings.integrations.IntegrationsRoute
 import com.sandip.nikamusic.ui.screens.settings.integrations.ScrobbleServiceRoute
@@ -65,7 +64,6 @@ val SettingsPaneRoutes = setOf(
     "import_tunemymusic",
     "import_progress",
     "youtube_sync",
-    DevPlaygroundRoute,
 )
 
 // how wide the list is beside the open page: a phone's column on a phone on its side, a little more on a tablet

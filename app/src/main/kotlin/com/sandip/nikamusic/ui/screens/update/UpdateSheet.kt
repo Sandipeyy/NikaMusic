@@ -80,10 +80,7 @@ import com.sandip.nikamusic.R
 import com.sandip.nikamusic.core.updater.GithubRelease
 import com.sandip.nikamusic.core.updater.UpdateChannel
 import com.sandip.nikamusic.core.updater.UpdateState
-import com.sandip.nikamusic.core.updater.canLeaveNightly
 import com.sandip.nikamusic.core.updater.installedIsNightly
-import com.sandip.nikamusic.core.updater.saveUpdateChannel
-import com.sandip.nikamusic.core.updater.updateChannel
 import com.sandip.nikamusic.core.updater.apkFileFor
 import com.sandip.nikamusic.core.updater.downloadApk
 import com.sandip.nikamusic.core.updater.formatBytes
@@ -104,9 +101,8 @@ import com.sandip.nikamusic.ui.component.RemoteFocus
 
 @Composable
 fun rememberUpdateState(): androidx.compose.runtime.State<UpdateState> {
-    val context = LocalContext.current
     val state = remember { mutableStateOf<UpdateState>(UpdateState.Checking) }
-    LaunchedEffect(Unit) { state.value = checkUpdate(updateChannel(context), force = false) }
+    LaunchedEffect(Unit) { state.value = checkUpdate(UpdateChannel.Release, force = false) }
     return state
 }
 
@@ -174,34 +170,25 @@ private fun ColumnScope.UpdateSheetContent(
     popup: PopupSheetState,
     onOpenDevSpace: (Int) -> Unit,
 ) {
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var channel by remember { mutableStateOf(updateChannel(context)) }
     var state by remember { mutableStateOf(initialState) }
-    // the newest plain release, which decides the badge and whether a nightly may switch back
+    // Updates here follow public releases; prerelease builds are not selectable in the app.
     var latestRelease by remember { mutableStateOf<GithubRelease?>(null) }
     var previous by remember { mutableStateOf<GithubRelease?>(null) }
 
     suspend fun refresh(force: Boolean) {
-        state = checkUpdate(channel, force)
-        // a failed check keeps what it knew, so the rows don't vanish when offline
+        state = checkUpdate(UpdateChannel.Release, force)
+        // A failed check keeps what it knew, so the rows don't vanish when offline.
         getLatestRelease(UpdateChannel.Release).onSuccess { latestRelease = it }
-        getPreviousRelease(channel).onSuccess { previous = it }
+        getPreviousRelease(UpdateChannel.Release).onSuccess { previous = it }
     }
-    // the shared copy answers instantly when the app already checked on launch, and again after a channel switch
-    LaunchedEffect(channel) { refresh(force = false) }
+    LaunchedEffect(Unit) { refresh(force = false) }
     val checkAgain: () -> Unit = {
         if (state !is UpdateState.Checking) {
             state = UpdateState.Checking
             scope.launch { refresh(force = true) }
         }
     }
-    fun switchTo(target: UpdateChannel) {
-        saveUpdateChannel(context, target)
-        state = UpdateState.Checking
-        channel = target
-    }
-
     val installed = shortVersion(BuildConfig.VERSION_NAME)
     Box(Modifier.fillMaxWidth()) {
         // centred just inside the sheet's top-right corner so its edge cuts the ring off, no size of its own so it never pushes content around

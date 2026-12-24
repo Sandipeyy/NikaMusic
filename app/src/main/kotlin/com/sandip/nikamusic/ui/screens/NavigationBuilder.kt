@@ -461,10 +461,6 @@ fun NavGraphBuilder.navigationBuilder(
         )
     }
 
-    composable(com.sandip.nikamusic.ui.screens.settings.devspace.DevPlaygroundRoute) {
-        com.sandip.nikamusic.ui.screens.settings.devspace.DevPlaygroundScreen(navController = navController)
-    }
-
     composable(com.sandip.nikamusic.ui.screens.settings.storage.StorageRoute) {
         com.sandip.nikamusic.ui.screens.settings.storage.StorageScreen(navController = navController)
     }
@@ -551,9 +547,6 @@ fun NavGraphBuilder.navigationBuilder(
 
     composable(com.sandip.nikamusic.ui.screens.settings.modules.ModulesRoute) {
         com.sandip.nikamusic.ui.screens.settings.modules.ModulesScreen(navController = navController)
-    }
-    composable(com.sandip.nikamusic.ui.screens.settings.modules.ModuleBrowserRoute) {
-        com.sandip.nikamusic.ui.screens.settings.modules.ModuleBrowserScreen(navController = navController)
     }
 
     composable(

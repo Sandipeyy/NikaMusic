@@ -1,11 +1,23 @@
 # Changelog
 
+## v1.0.1
+
+### Changed
+- Removed the in-app module catalogue and browser. Installed modules, player skins and module-powered features remain supported.
+- Removed the Developer Playground page and its repository activity panel.
+- Update checks now follow stable releases; there is no in-app nightly channel switch.
+- Support links now point to Sandipeyy's website.
+
+### Fixed
+- Updated the app version to 1.0.1 and refreshed the project README.
+
+
 Every release needs a section here named after its tag. The release workflow copies that section
 into the GitHub Release, and the app shows it as "What's new" when it finds an update.
 
 ## v1.0.0
 
-First NikaMusic release, built on the latest Mochy Music: spatial Stage audio, floating lyrics, a module browser, Spotify canvases, better local-file import and many more languages.
+First NikaMusic release, based on the original upstream project: spatial Stage audio, floating lyrics, a module browser, Spotify canvases, better local-file import and many more languages.
 
 ### New
 - New name, logo and icons, plus five custom launcher icons to pick from (Customise → Icons → Custom icon)

@@ -5,7 +5,7 @@
 # NikaMusic
 
 **A free, open-source music player for Android.**
-Stream from YouTube Music, sync lyrics, download for offline and customise almost everything.
+Stream music, sync lyrics, save tracks offline and make the player feel like yours.
 
 [![Build](https://github.com/Sandipeyy/NikaMusic/actions/workflows/build.yml/badge.svg)](https://github.com/Sandipeyy/NikaMusic/actions/workflows/build.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
@@ -31,6 +31,7 @@ Stream from YouTube Music, sync lyrics, download for offline and customise almos
 
 **Library**
 - Offline downloads, playlists, backup and restore
+- Support for installed modules, player skins and source extensions
 - Import playlists from Spotify and CSV files
 - Last.fm scrobbling and Discord rich presence
 
@@ -109,7 +110,7 @@ If you hosted an older version of the server, redeploy it: this version speaks a
 
 ## Updates
 
-NikaMusic checks this repo's releases for a newer version. Open *Settings → version card* to check by hand, read what's new, and download and install the update right inside the app.
+NikaMusic checks [this repository](https://github.com/Sandipeyy/NikaMusic/releases) for a newer version. Open *Settings → version card* to check by hand, read what's new, and download and install the update right inside the app.
 
 ## Releasing a new version
 
@@ -137,7 +138,7 @@ Release builds need the four signing secrets above. Every release has to be sign
 
 NikaMusic would not exist without these projects and their authors:
 
-- **[Mochy Music](https://github.com/realidkroo/Mochy-Music)** by realidkroo, the base of this app
+- **Original base project** by realidkroo ([upstream source](https://github.com/realidkroo/Mochy-Music))
 - **[ViVi Music](https://github.com/vivizzz007/vivi-music)** by vivizzz007
 - **[Metrolist](https://github.com/mostafaalagamy/Metrolist)** by Mostafa Alagamy
 - **[Echo Music](https://github.com/iad1tya/Echo-Music)** by iad1tya, source of the widget skins, ringtone dialog and recognition tile
@@ -145,6 +146,8 @@ NikaMusic would not exist without these projects and their authors:
 - [LRCLIB](https://github.com/tranxuanthang/lrclib), [LyricsPlus](https://github.com/ibratabian17/LyricsPlus), [better-lyrics](https://github.com/better-lyrics/api) and [AutoEq](https://github.com/jaakkopasanen/AutoEq)
 
 See [NOTICE.md](NOTICE.md) for details on what was changed.
+
+Website: https://sandipgg.is-a.dev
 
 ## License
 
